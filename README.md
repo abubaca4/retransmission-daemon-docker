@@ -24,6 +24,7 @@ services:
   transmission:
     image: ghcr.io/abubaca4/retransmission-daemon-docker:main
     container_name: transmission
+    init: true
     environment:
       - TRANSMISSION_WATCH_DIR=/watch #optional
       - TRANSMISSION_DOWNLOAD_DIR=/download #optional
@@ -48,6 +49,7 @@ services:
 ```bash
 docker run -d \
   --name=transmission \
+  --init \
   -e TRANSMISSION_WATCH_DIR=/watch `#optional` \
   -e TRANSMISSION_DOWNLOAD_DIR=/download `#optional` \
   -e USER= `#optional` \
